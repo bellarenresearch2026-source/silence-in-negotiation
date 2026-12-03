@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Research Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1f2;--card:#fff;--ink:#14161a;--mute:#5b6470;--rule:#d9dee2;--teal:#0b5d63;--tealbg:#e6f1f1;--you:#f3f5f7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+button,input,select,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.panel{background:var(--teal);color:#fff;padding:14px max(4vw,16px)}
+.panel .row{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
+.panel label{display:grid;gap:4px;font-size:13px}
+.panel select{min-height:40px;padding:6px 10px;border-radius:6px;border:0;background:#fff;color:#14161a;font-size:15px}
+.panel .tag{font-size:13px;opacity:.9;flex-basis:100%}
+
+.wrap{padding:clamp(20px,4vw,48px) max(4vw,16px)}
+.card{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:clamp(22px,4vw,40px)}
+.prog{height:6px;background:var(--rule);border-radius:3px;margin-bottom:26px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.card p{margin:0 0 1em;max-width:66ch}
+.card ul{margin:0 0 1em;padding-left:1.2em}
+.consent h3{font-size:19px;margin:1.3em 0 .4em}
+.consent .meta{font-size:15px;color:var(--mute)}
+.foot{display:flex;justify-content:flex-end;margin-top:26px}
+.next{min-height:44px;padding:8px 26px;border:0;border-radius:6px;background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+.next:disabled{opacity:.35;cursor:not-allowed}
+.next:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.small{font-size:13px;color:var(--mute)}
+.range{border-left:3px solid var(--teal);background:var(--tealbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:0 0 1em}
+
+.call{border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:6px 0 24px}
+.callhead{padding:10px 16px;background:var(--tealbg);font-size:14px;color:var(--teal);font-weight:600}
+.lines{padding:14px 16px;display:grid;gap:12px;align-content:start}
+.live .lines{min-height:300px}
+.ln{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;animation:up .35s ease-out}
+.ln .who{font-size:13px;font-weight:600;color:var(--teal);padding-top:3px;white-space:nowrap}
+.ln.you .who{color:var(--mute)}
+.ln .txt{padding:9px 13px;border-radius:8px;background:var(--tealbg)}
+.ln.you .txt{background:var(--you)}
+.note{text-align:center;font-style:italic;color:var(--mute);font-size:15px;animation:up .35s ease-out}
+.recap .ln,.recap .note{animation:none}
+.recap .lines{font-size:15px}
+.wait{font-size:13px;color:var(--mute);padding:0 16px 14px}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.q{margin:0 0 24px}
+.lbl{display:block;font-weight:500;margin-bottom:8px}
+.money{display:flex;align-items:center;gap:8px;max-width:260px}
+.money input,.field input,.field select{flex:1;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);font-size:16px}
+.field{display:grid;gap:6px;max-width:320px}
+textarea{width:100%;min-height:90px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;font-size:16px}
+.err{color:#b3261e;font-size:14px;min-height:1.2em;margin-top:6px}
+.likert{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.likert label{display:grid;justify-items:center;gap:4px;font-size:13px;padding:8px 0;border:1px solid var(--rule);border-radius:6px;cursor:pointer;min-height:44px}
+.likert input{accent-color:var(--teal);width:18px;height:18px}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin-top:4px}
+.done{text-align:center;padding:20px 0}
+.done a{display:inline-block;margin-top:10px;min-height:44px;padding:10px 26px;border-radius:6px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none}
+</style>
+<script>
+/* ===== SETTINGS: paste your Apps Script web app URL below ===== */
+// The only value set here: the web app URL of the Apps Script attached to the study's Google Sheet.
+// Everything else (wording, timings, prices, version name, Connect completion URL) is in the
+// Sheet's "Settings" tab, which the page reads every time a participant opens it.
+window.STUDY_ENDPOINT = "PASTE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+// Study and version names, saved in every row as study_id and study_version.
+// Each version's data goes to its own tab in the Sheet, named after STUDY_VERSION.
+// For a new pilot: copy this file into a new folder (e.g. silencebyexpectation/pilot2/index.html)
+// and change STUDY_VERSION to match the folder name.
+window.STUDY_ID = "silencebyexpectation";
+window.STUDY_VERSION = "pilot1";
+
+// Values used only if the Settings tab cannot be reached. Rows saved this way have settings_source = "fallback".
+window.FALLBACK_SETTINGS = {
+  COMPLETION_URL: "https://connect.cloudresearch.com/participant/project/7115C86927/complete",
+  SILENCE_MS: 10000,
+  IMMEDIATE_MS: 1000,
+  TURN_MS: 1000,
+  MIN_READ_MS: 3000,
+  MS_PER_WORD: 333,
+  RANGE_LOW: 2000,
+  RANGE_HIGH: 3500,
+  OFFER: 2400,
+  SILENCE_NOTE: "[The sales manager is silent for about 15 seconds.]",
+  CONTEXT_NOT_ANTICIPATED: "Sure. We just filled this exact order for another company last week, so I know exactly what it costs us.",
+  CONTEXT_ANTICIPATED: "Sure. We haven't done an order like this before, so I'd have to work out what it costs us before I know whether a number works."
+};
+</script>
+</head>
+<body>
+
+<div class="panel" id="panel" hidden aria-label="Researcher controls">
+  <div class="row">
+    <span class="tag">Debug mode: participants never see this strip. Debug rows are saved to a separate tab ending in "-debug". Changing a setting restarts the survey.</span>
+    <label>Context<select id="ctx"><option value="not_anticipated">Silence not anticipated</option><option value="anticipated">Silence anticipated</option></select></label>
+    <label>Response<select id="resp"><option value="silence">Silence, then rejection</option><option value="immediate">Immediate rejection</option></select></label>
+    <label>Speed<select id="spd"><option value="1">Real time</option><option value="4">4×</option></select></label>
+  </div>
+</div>
+
+<main class="wrap"><div class="card">
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <div id="page"></div>
+  <div class="foot"><button class="next" id="next" type="button">Next →</button></div>
+</div></main>
+
+<template id="consent-tpl"><div class="consent">
+  <p class="meta"><strong>Title of Research Study:</strong> Perceptions of judgement and decision-making<br>
+  <strong>Principal Investigator:</strong> Zhiying Ren (zhiying.ren@duke.edu)<br>
+  <strong>Graduate Student Investigator:</strong> Jeong Yoon Song (hannah.song@duke.edu)<br>
+  <strong>Campus IRB Protocol ID#:</strong> 2026-0421</p>
+  <h3>Key Information about this research study</h3>
+  <p>The following is a short summary of this study to help you decide whether to be a part of this study. Information that is more detailed is explained later on in this form.</p>
+  <ul><li>The purpose of this research study is to examine how individuals perceive different judgement and decision-making scenarios. The study will take about 2 minutes to complete.</li>
+  <li>You will be asked to reflect on experiences of interpersonal interactions and reasons for your behavior in those situations. You'll also be asked to provide your demographic information.</li></ul>
+  <h3>Will being in this study help or hurt me in any way?</h3>
+  <p>There are no risks or benefits to you in taking part in this study, but you will actively contribute to management research.</p>
+  <h3>What happens if I do not want to be in this research, or I change my mind later?</h3>
+  <p>Participation in research is voluntary. You can decide to participate or not to participate. You can leave the research at any time for any reason, however you will not be compensated if you end the study early. If you decide to withdraw from this study, any data already collected from you will be destroyed.</p>
+  <h3>How will the researchers protect my information?</h3>
+  <p>Your data will be kept secure and confidential. We will remove any potential identifiers (e.g., IP addresses) before we analyze the data set. The de-identified data may be used for publication in research journals and presentations at scientific conferences. At such time, the data will be presented in aggregate, and individual participants will never be discussed. De-identified data may also be used in future research.</p>
+  <h3>Will I be paid or given anything for taking part in this study?</h3>
+  <p>You will be paid $0.40 only if you receive the Connect redirect code at the end of the study. Some questions that are central to our research are required in order to proceed through the study and receive compensation. All other questions are optional and may be skipped; optional questions will allow you to continue without providing a response.</p>
+  <h3>Who can I talk to?</h3>
+  <p>If you have questions, concerns or complaints regarding your participation in this research study or if you have any questions about your rights as a research subject, you should speak with the Principal Investigator or the Student Investigator listed at the top of this form. If you have questions about your rights as a research subject, contact Duke University's Institutional Review Board at campusirb@duke.edu. If contacting the IRB, please reference protocol ID#2026-0421</p>
+  <p><strong>By continuing with this study, you are consenting to participate.</strong></p>
+</div></template>
+
+<script>
+(function () {
+  "use strict";
+  var ENDPOINT = window.STUDY_ENDPOINT || "";
+  var HAS_ENDPOINT = ENDPOINT.indexOf("http") === 0;
+  var C = {}, SETTINGS_SOURCE = "fallback";
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var DEBUG = params.get("debug") === "1";
+
+  // ---------- condition assignment (between-subjects, 2 x 2) ----------
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  var S = {
+    ctx: params.get("ctx") || pick(["not_anticipated", "anticipated"]),
+    resp: params.get("resp") || pick(["silence", "immediate"]),
+    spd: 1
+  };
+
+  // ---------- data record ----------
+  var D = {};
+  function resetData() {
+    D = {
+      study_id: window.STUDY_ID || "",
+      study_version: window.STUDY_VERSION || "",
+      page_path: location.pathname,
+      settings_source: SETTINGS_SOURCE,
+      session_id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
+      debug: DEBUG ? 1 : 0,
+      condition_context: S.ctx,
+      condition_response: S.resp,
+      start_time: new Date().toString(),
+      user_agent: navigator.userAgent,
+      screen_width: window.innerWidth
+    };
+    params.forEach(function (v, k) { if (["ctx", "resp", "debug"].indexOf(k) < 0) D["url_" + k] = v; });
+  }
+
+  var money = function (n) { return "$" + Number(n).toLocaleString("en-US"); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+  // ---------- materials ----------
+  var CTX = {}, NOTE = "";
+
+  function lines() {
+    return [
+      { who: "mgr", text: "Thanks for calling Brightline Promotional. How can I help?" },
+      { who: "you", text: "Hi, I'm organizing our company's annual conference. I need 300 water bottles with our logo, delivered in three weeks." },
+      { who: "mgr", text: CTX[S.ctx] },
+      { who: "mgr", text: "Make me an offer for the full order and we'll see." },
+      { who: "you", text: "I can offer " + money(C.OFFER) + " for the full order." },
+      { who: "mgr", text: "No, I can't do " + money(C.OFFER) + ".", key: true }
+    ];
+  }
+  function lineHTML(l) {
+    return '<div class="ln ' + l.who + '"><span class="who">' + (l.who === "mgr" ? "Sales manager" : "You") +
+      '</span><span class="txt">' + l.text + "</span></div>";
+  }
+  function noteHTML() { return '<div class="note">' + NOTE + "</div>"; }
+  function recap() {
+    return '<div class="call recap"><div class="callhead">Transcript of your call</div><div class="lines">' +
+      lines().map(function (l) { return (l.key && S.resp === "silence" ? noteHTML() : "") + lineHTML(l); }).join("") +
+      "</div></div>";
+  }
+  function rangeBox() {
+    return '<p class="range">Orders like this usually cost between ' + money(C.RANGE_LOW) + " and " + money(C.RANGE_HIGH) + ".</p>";
+  }
+
+  // follow-up items: [id, text, low anchor, high anchor]
+  var DIST = [];
+  var MEDIATORS = [
+    ["hes1", "The sales manager was torn about my offer."],
+    ["hes2", "The sales manager hesitated before responding to my offer."],
+    ["calc1", "The sales manager's response time reflected the time needed to work out the cost of the order."],
+    ["calc2", "The sales manager was calculating what the order would cost before responding to my offer."]
+  ];
+  var MC = ["mc_speed", "The sales manager responded to my offer quickly."];
+  var itemOrder = [];
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function likert(it) {
+    var id = it[0], t = it[1];
+    var opts = [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<label><input type="radio" name="' + id + '" value="' + n + '">' + n + "</label>"; }).join("");
+    return '<div class="q" id="q_' + id + '"><span class="lbl">' + t + '</span><div class="likert" role="radiogroup" aria-label="' + esc(t) + '">' + opts +
+      '</div><div class="ends"><span>' + (it[2] || "Strongly disagree") + "</span><span>" + (it[3] || "Strongly agree") + "</span></div></div>";
+  }
+
+  // ---------- pages ----------
+  var pages = [
+    { name: "consent", render: function () { return document.getElementById("consent-tpl").innerHTML; } },
+    { name: "instructions", render: function () {
+      return "<h2>Instructions</h2><p>In this study, you are going to read about a hypothetical negotiation scenario and then answer some questions about it.</p>" +
+        "<p>Please proceed to the next page if you are ready to start the study.</p>"; } },
+    { name: "background", render: function () {
+      return "<h2>Background</h2><p>You work at a mid-sized company and have been asked to arrange branded water bottles for the 300 attendees of your company's annual conference.</p>" +
+        "<p>You have never ordered anything like this before. A quick search tells you only the general price range:</p>" + rangeBox() +
+        "<p>A colleague recommended a local promotional products supplier. You call the supplier's sales manager.</p>" +
+        "<p>On the next page, you will read a transcript of the call. The lines will appear one at a time, at the pace of the conversation. Please read each line as it appears.</p>"; } },
+    { name: "transcript", lock: true, render: function () {
+      return '<h2>Your call with the supplier</h2><div class="call live"><div class="callhead">Call with sales manager, Brightline Promotional</div>' +
+        '<div class="lines" id="lines" aria-live="polite"></div><div class="wait" id="wait">The conversation is in progress…</div></div>'; },
+      mount: playCall },
+    { name: "estimate", render: function () {
+      return recap() + "<h2>Your estimate</h2>" + rangeBox() +
+        '<div class="q"><label class="lbl" for="dv">What do you think is the lowest price the sales manager would have been willing to accept for the full order?</label>' +
+        '<div class="money"><span>$</span><input id="dv" inputmode="decimal" autocomplete="off" aria-describedby="err"></div><div class="err" id="err"></div></div>'; },
+      check: function () {
+        var v = parseFloat(($("dv").value || "").replace(/[,$\s]/g, ""));
+        if (!(v >= 0)) { $("err").textContent = "Please enter a numeric value."; return false; }
+        D.dv_min_price = v; D.dv_distance_from_offer = v - C.OFFER; return true; } },
+    { name: "items", render: function () {
+      var med = shuffle(MEDIATORS);
+      itemOrder = [DIST].concat(med, [MC]);
+      D.item_order = itemOrder.map(function (i) { return i[0]; }).join("|");
+      return recap() + itemOrder.map(likert).join("") + '<div class="err" id="err"></div>'; },
+      check: function () {
+        var missing = null;
+        itemOrder.forEach(function (it) {
+          var r = document.querySelector('input[name="' + it[0] + '"]:checked');
+          D[it[0]] = r ? +r.value : "";
+          if (!r && !missing) missing = it[0];
+        });
+        if (missing) { $("err").textContent = "Please answer every question on this page."; $("q_" + missing).scrollIntoView({ behavior: "smooth", block: "center" }); return false; }
+        return true; } },
+    { name: "demographics", render: function () {
+      return "<h2>About you</h2><p class=\"small\">The questions about age, gender and comments are optional.</p>" +
+        '<div class="q field"><label class="lbl" for="age">What is your age?</label><input id="age" inputmode="numeric" autocomplete="off"></div>' +
+        '<div class="q field"><label class="lbl" for="gender">What is your gender?</label><select id="gender"><option value=""></option><option>Woman</option><option>Man</option><option>Non-binary</option><option>Prefer to self-describe</option><option>Prefer not to say</option></select>' +
+        '<div id="selfwrap" hidden><label class="lbl" for="gender_self" style="margin-top:8px">Please describe your gender:</label><input id="gender_self" autocomplete="off"></div></div>' +
+        '<div class="q"><label class="lbl" for="comments">Do you have any comments about this study?</label><textarea id="comments"></textarea></div>' +
+        '<div class="q field"><label class="lbl" for="connect_id">Please enter your Connect ID. <span class="small">(required)</span></label><input id="connect_id" autocomplete="off" spellcheck="false"><div class="err" id="err"></div></div>'; },
+      mount: function () {
+        $("gender").addEventListener("change", function () {
+          var self = this.value === "Prefer to self-describe";
+          $("selfwrap").hidden = !self;
+          if (self) $("gender_self").focus();
+        });
+      },
+      check: function () {
+        D.age = $("age").value.trim(); D.gender = $("gender").value;
+        D.gender_self_describe = D.gender === "Prefer to self-describe" ? $("gender_self").value.trim() : "";
+        D.comments = $("comments").value.trim();
+        var cid = $("connect_id").value.trim();
+        if (!cid) { $("err").textContent = "Please enter your Connect ID to receive credit."; $("connect_id").focus(); return false; }
+        D.connect_id = cid; return true; } },
+    { name: "end", last: true, render: function () {
+      return '<div class="done"><h2>Thank you for participating</h2><p id="status">Saving your responses…</p><div id="go"></div></div>'; },
+      mount: finish }
+  ];
+
+  // ---------- engine ----------
+  var page = 0, timers = [], pageStart = 0;
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function show() {
+    clearTimers();
+    var p = pages[page];
+    $("page").innerHTML = p.render();
+    $("bar").style.width = (page / (pages.length - 1) * 100) + "%";
+    $("next").style.visibility = p.last ? "hidden" : "visible";
+    $("next").disabled = !!p.lock;
+    pageStart = performance.now();
+    if (p.mount) p.mount();
+  }
+  $("next").addEventListener("click", function () {
+    var p = pages[page];
+    if (p.check && !p.check()) return;
+    D["time_" + p.name + "_ms"] = Math.round(performance.now() - pageStart);
+    if (page < pages.length - 1) { page++; show(); window.scrollTo(0, 0); }
+  });
+
+  // track whether the participant left the tab while the transcript was playing
+  var hiddenAt = null, onTranscript = false;
+  document.addEventListener("visibilitychange", function () {
+    if (!onTranscript) return;
+    if (document.hidden) { hiddenAt = performance.now(); D.transcript_tab_hidden = 1; }
+    else if (hiddenAt !== null) { D.transcript_hidden_ms = (D.transcript_hidden_ms || 0) + Math.round(performance.now() - hiddenAt); hiddenAt = null; }
+  });
+
+  function readMs(t) { return Math.max(C.MIN_READ_MS, t.split(/\s+/).length * C.MS_PER_WORD); }
+  function playCall() {
+    var k = S.spd, ls = lines(), box = $("lines"), t = 600;
+    onTranscript = true; D.transcript_tab_hidden = 0; D.transcript_hidden_ms = 0;
+    ls.forEach(function (l, i) {
+      if (i > 0) {
+        t += readMs(ls[i - 1].text);
+        if (l.key) {
+          if (S.resp === "silence") {
+            timers.push(setTimeout(function () { box.insertAdjacentHTML("beforeend", noteHTML()); }, t / k));
+            t += C.SILENCE_MS;
+          } else t += C.IMMEDIATE_MS;
+        } else t += C.TURN_MS;
+      }
+      var at = t;
+      timers.push(setTimeout(function () {
+        box.insertAdjacentHTML("beforeend", lineHTML(l));
+        if (l.key) {
+          D.latency_after_reading_ms = S.resp === "silence" ? C.SILENCE_MS : C.IMMEDIATE_MS;
+          D.transcript_duration_ms = at;
+          D.playback_speed = k;
+          onTranscript = false;
+          $("wait").textContent = "The call has ended. Click Next to continue.";
+          timers.push(setTimeout(function () { $("next").disabled = false; }, 2500 / k));
+        }
+      }, at / k));
+    });
+  }
+
+  function finish() {
+    D.end_time = new Date().toString();
+    var url = String(C.COMPLETION_URL || "");
+    var done = function (msg) {
+      $("status").textContent = msg;
+      if (url.indexOf("http") === 0) {
+        $("go").innerHTML = '<a href="' + esc(url) + '">Return to Connect to receive credit</a>';
+        if (!DEBUG) timers.push(setTimeout(function () { location.href = url; }, 2500));
+      }
+      if (DEBUG) $("go").insertAdjacentHTML("beforeend", '<pre style="text-align:left;white-space:pre-wrap;font-size:13px">' + esc(JSON.stringify(D, null, 2)) + "</pre>");
+    };
+    if (!HAS_ENDPOINT) { done("Your responses were recorded. (No data endpoint is set in config.js.)"); return; }
+    // text/plain + no-cors: a simple request that Apps Script accepts from any browser,
+    // with no Google sign-in involved (avoids the multiple-account problem).
+    var attempt = 0;
+    var send = function () {
+      attempt++;
+      fetch(ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(D) })
+        .then(function () { done("Your responses have been saved."); })
+        .catch(function () {
+          if (attempt < 3) setTimeout(send, 1500);
+          else done("There was a problem saving your responses. Please use the button below to return to Connect, and contact the researchers if you are not credited.");
+        });
+    };
+    send();
+  }
+
+  // ---------- debug strip ----------
+  function restart() { page = 0; resetData(); show(); }
+
+  // ---------- start: load Settings tab, then begin ----------
+  function applySettings(cfg) {
+    var F = window.FALLBACK_SETTINGS || {};
+    Object.keys(F).forEach(function (k) { C[k] = (cfg && cfg[k] !== undefined && cfg[k] !== "") ? cfg[k] : F[k]; });
+    ["SILENCE_MS", "IMMEDIATE_MS", "TURN_MS", "MIN_READ_MS", "MS_PER_WORD", "RANGE_LOW", "RANGE_HIGH", "OFFER"].forEach(function (k) { C[k] = Number(C[k]); });
+    CTX = { not_anticipated: esc(C.CONTEXT_NOT_ANTICIPATED), anticipated: esc(C.CONTEXT_ANTICIPATED) };
+    NOTE = esc(C.SILENCE_NOTE);
+    DIST = ["dist", "How close do you think your offer of " + money(C.OFFER) + " was to the lowest price the sales manager would have been willing to accept?", "Very close", "Very far"];
+  }
+  function start() {
+    if (DEBUG) {
+      $("panel").hidden = false;
+      $("ctx").value = S.ctx; $("resp").value = S.resp;
+      ["ctx", "resp", "spd"].forEach(function (id) {
+        $(id).addEventListener("change", function (e) { S[id] = id === "spd" ? +e.target.value : e.target.value; restart(); });
+      });
+    }
+    resetData();
+    show();
+  }
+  $("page").innerHTML = '<p class="small">Loading…</p>';
+  $("next").style.visibility = "hidden";
+  if (!HAS_ENDPOINT) { applySettings(null); start(); return; }
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timeout = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+  fetch(ENDPOINT, ctl ? { signal: ctl.signal } : {})
+    .then(function (r) { return r.json(); })
+    .then(function (cfg) { SETTINGS_SOURCE = "sheet"; applySettings(cfg); })
+    .catch(function () { applySettings(null); })
+    .then(function () { clearTimeout(timeout); start(); });
+})();
+</script>
+</body>
+</html>
